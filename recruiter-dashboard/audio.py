@@ -28,7 +28,7 @@ def kick(): t=tt(.32);return np.sin(2*np.pi*(46*t+38*(1-np.exp(-t*32))/10))*np.e
 def clap(): t=tt(.2);return lp(rng.standard_normal(len(t)),[1100,5200],2,'band')*np.exp(-t*24)
 def hat(): t=tt(.06);return lp(rng.standard_normal(len(t)),7500,2,'high')*np.exp(-t*75)
 K,CL,H=kick(),clap(),hat();T0=C['cuts'][0][0];nb=int(C['total']/bar)+1;off=T0-round(T0/bar)*bar
-arp=[0,2,1,3,2,1,3,2];endb=C['vo'][-1][1]+(3.7 if VID else 6.8)
+arp=[0,2,1,3,2,1,3,2];endb=C['vo'][-1][1]+((C['total']-C['vo'][-1][1]-1.9) if VID else 6.8)
 for b in range(-1,nb):
     t0=off+b*bar;root,ch=prog[b%4];full=t0>=T0-.1 and t0<endb
     add(mus,pad(ch,bar),t0,1.0)

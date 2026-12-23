@@ -39,6 +39,6 @@ if __name__=='__main__':
     for k,h in H.items():
         R['hook:'+k]=align(f'assets/vo/hooks/{k}.wav',h)
         R[k]=align(f'assets/vo/{k}.wav',T[k]) if k!='parametres' else align('assets/vo/hooks/_parametres.wav',"Dans"+T[k][len("Enfin, dans"):])
-    R['cta']=align('assets/vo/hooks/_cta.wav',T['outro'].split('rencontrent. ')[1])
+    for k,h in json.load(open('endings.json')).items(): R['end:'+k]=align(f'assets/vo/endings/{k}.wav',h)
     open('words.js','w').write('window.WORDS='+json.dumps(R,ensure_ascii=False)+';')
     for k,v in R.items(): print(k,' '.join(f'{w}@{t}' for w,t in v))
