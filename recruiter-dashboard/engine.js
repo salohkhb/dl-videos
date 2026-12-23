@@ -9,6 +9,8 @@ const svg=(n,s)=>`<svg class="i" viewBox="0 0 24 24" width="${s}" height="${s}">
 const P=n=>`assets/plates/${n}.jpg`;
 const rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)};
 const CHECK='<svg class="i" viewBox="0 0 24 24" width="24" height="24" style="stroke-width:4"><path d="M5 13l4 4L19 7"/></svg>';
+const CROWN='<svg class="i" viewBox="0 0 24 24" width="18" height="18" style="stroke:currentColor;stroke-width:2.4"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/></svg>';
+const PLANS=p=>p==null?'':'<div class="plans">'+['Gratuit','Premium','Corporate'].map((n,i)=>`<span class="${i<p?'no':i==2?'yes corp':'yes'}">${i<p?'✕':i==2?CROWN:'✓'} ${n}</span>`).join('')+'</div>';
 let T=0;SCENES.forEach(s=>{s.vo=VO[s.id];s.start=T;s.dur=PRE+s.vo+POST+(s.kind=='outro'?2.4:0);s.voAt=T+PRE;T+=s.dur;s.end=T});
 window.TOTAL=T;const N=SCENES.filter(s=>!s.kind).length;
 
@@ -24,7 +26,7 @@ let idx=0;SCENES.forEach((s,si)=>{const r=s.el=E($('view'),'scene '+(s.bg||'navy
  const W=F?1500:1290,sc=W/1904,H=Math.round(990*sc)-(F?74:0);
  const wx=F?210:s.layout=='R'?580:50,wy=F?48:(1080-H-46)/2-14;
  const win=E(r,'win');S(win,{left:wx+'px',top:wy+'px',width:W+'px'});
- E(win,'bar','<i style="background:#ff6159"></i><i style="background:#ffbd2e"></i><i style="background:#28c941"></i><div class="url">darlemploi.dz/dashboard</div>');
+ E(win,'bar',`<i style="background:#ff6159"></i><i style="background:#ffbd2e"></i><i style="background:#28c941"></i><div class="url">darlemploi.dz/dashboard</div><div class="acct">${CROWN}Compte Corporate</div>`);
  const port=E(win,'port');S(port,{height:H+'px'});const st=E(port,'stage');
  st.insertAdjacentHTML('beforeend',`<img class="abs" src="${P('ui_'+s.ui)}">`);
  const clip=E(st,'clip');S(clip,{background:'#f8fafd'});const pages={},fulls={};
@@ -46,10 +48,10 @@ let idx=0;SCENES.forEach((s,si)=>{const r=s.el=E($('view'),'scene '+(s.bg||'navy
  const p=E(r,'panel'),num=`<div class="num">${String(s.n).padStart(2,'0')} <b style="opacity:.55">/ ${N}</b></div>`;let tips;
  const tipH=([,h])=>`<u>${CHECK}</u><span>${h}</span>`;
  if(F){S(p,{left:'210px',width:'1500px',top:wy+H+46+26+'px',height:'170px'});
-  p.innerHTML=`<div class="hd" style="display:flex;align-items:center;gap:26px"><div class="ico" style="width:84px;height:84px;border-radius:26px">${svg(s.icon,44)}</div><div><div class="title" style="font-size:46px">${s.title}</div></div><div style="margin-left:auto">${num}</div></div>`;
-  const row=E(p,'');S(row,{display:'flex',direction:'rtl',gap:'16px',marginTop:'16px',justifyContent:'flex-start'});tips=s.tips.map(x=>{const e=E(row,'tip',tipH(x));S(e,{fontSize:'28px',padding:'7px 20px 7px 24px'});return e})}
+  p.innerHTML=`<div class="hd" style="display:flex;align-items:center;gap:26px"><div class="ico" style="width:84px;height:84px;border-radius:26px">${svg(s.icon,44)}</div><div><div class="title" style="font-size:46px">${s.title}</div></div><div style="margin-left:auto">${PLANS(s.plan)}</div><div>${num}</div></div>`;
+  const row=E(p,'');S(row,{display:'flex',direction:'rtl',gap:'16px',marginTop:'16px',justifyContent:'flex-start'});tips=s.tips.map(x=>{const e=E(row,'tip',tipH(x));S(e,{fontSize:'26px',padding:'7px 18px 7px 20px'});return e})}
  else{S(p,{left:(s.layout=='R'?56:1384)+'px',width:'484px',top:'0',height:'1000px',display:'flex',flexDirection:'column',justifyContent:'center'});
-  p.innerHTML=`<div class="hd">${num}<div class="ico" style="margin:22px 0 26px">${svg(s.icon,58)}</div><div class="title" style="font-size:${s.title.length>17?54:62}px;margin-bottom:34px">${s.title}</div></div>`;
+  p.innerHTML=`<div class="hd">${num}<div class="ico" style="margin:22px 0 26px">${svg(s.icon,58)}</div><div class="title" style="font-size:${s.title.length>17?54:62}px;margin-bottom:${s.plan==null?34:22}px">${s.title}</div>${PLANS(s.plan)}</div>`;
   tips=s.tips.map(x=>{const e=E(p,'tip',tipH(x));S(e,{fontSize:(x[1].replace(/<[^>]+>/g,'').length>=20?27:33)+'px',padding:'12px 22px',marginBottom:'18px',alignSelf:'flex-end',width:'100%'});return e})}
  const wv=s.wave&&E(r,'abs');if(wv)wv.innerHTML=[...Array(34)].map((_,i)=>`<div style="position:absolute;width:14px;border-radius:7px;left:${930+i*22}px;background:linear-gradient(#f2c94c,#f28a52)"></div>`).join('');
  const cf=s.confetti&&E(r,'abs');if(cf)cf.innerHTML=[...Array(110)].map((_,i)=>`<div style="position:absolute;width:${10+rnd(i)*14}px;height:${8+rnd(i+7)*10}px;background:${['#f2c94c','#1b3a78','#fff','#13ce7a','#4f35ee'][i%5]};border-radius:3px"></div>`).join('');
@@ -78,6 +80,7 @@ let idx=0;SCENES.forEach((s,si)=>{const r=s.el=E($('view'),'scene '+(s.bg||'navy
   win.style.transform=`perspective(2200px) translateY(${(1-en)*80+Math.sin(t*1.1)*5}px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${mix(.9,1,en)})`;
   const hd=p.querySelector('.hd');const h=out((t-.15)/.6);S(hd,{opacity:h,transform:F?`translateY(${(1-h)*50}px)`:`translateX(${dir*(1-h)*90}px)`});
   p.querySelector('.ico').style.transform=`scale(${back((t-.2)/.6)}) rotate(${(1-out((t-.2)/.7))*-90}deg)`;
+  p.querySelectorAll('.plans span').forEach((e,j)=>{const q=back((t-.45-j*.13)/.5);S(e,{opacity:cl((t-.45-j*.13)/.2),transform:`scale(${Math.max(0,q)})`})});
   tips.forEach((e,j)=>{const q=v-s.tips[j][0],o=out(q/.4),last=j==s.tips.length-1||v<s.tips[j+1][0];S(e,{opacity:o*(last?1:.62),transform:`translate${F?'Y':'X'}(${(F?1:dir)*(1-back(q/.5))*70}px) scale(${last&&q>0?1.03:1})`})});
   if(wv)[...wv.children].forEach((e,j)=>{const a=cl((v-1.2)/.6)*(1-cl((v-s.vo-.3)/.3)),h=(20+120*Math.abs(Math.sin(v*5.2+j*.55)*Math.sin(v*2.3+j*.23)))*a;S(e,{height:h+'px',top:780-h/2+'px',opacity:a})});
   if(cf){const q=v-s.confetti;S(cf,{display:q>0?'block':'none'});if(q>0)[...cf.children].forEach((e,j)=>{const an=-Math.PI/2+(rnd(j+1)-.5)*2.4,sp=700+rnd(j+2)*1100;S(e,{left:560+Math.cos(an)*sp*q+'px',top:760+Math.sin(an)*sp*q+1500*q*q+'px',transform:`rotate(${q*600*(rnd(j)-.5)}deg) scaleY(${Math.cos(q*9+j)})`})})}
@@ -90,14 +93,16 @@ function intro(s,r){
  const L=E(r,'logobox','<img src="assets/logo.png">');S(L,{position:'absolute',left:'568px',top:'330px'});
  const e=E(r,'ar abs','التوظيف ولّى ساهل');S(e,{fontSize:'78px',fontWeight:'800',textAlign:'center',top:'590px'});
  const x=E(r,'abs','<span class="btn" style="display:inline-block">Espace recruteur</span>');S(x,{textAlign:'center',top:'775px'});
+ const cp=E(r,'abs',`<span class="acct" style="font-size:36px;padding:16px 40px;border-radius:50px;gap:16px;margin:0">${CROWN.replace(/"18"/g,'"38"')}Compte Corporate</span>`);S(cp,{textAlign:'center',top:'925px'});
  const im=w; s.draw=t=>{const v=t-PRE;
-  const a=out((v+.3)/.6),b=io((v-2.75)/.6);S(q,{opacity:a*(1-b),transform:`scale(${mix(.8,1,back((v+.3)/.7))+b*.6})`,filter:b>0?`blur(${b*14}px)`:'none'});
+  const a=out((v+.3)/.6),b=io((v-2.95)/.6);S(q,{opacity:a*(1-b),transform:`scale(${mix(.8,1,back((v+.3)/.7))+b*.6})`,filter:b>0?`blur(${b*14}px)`:'none'});
   S(im,{display:'none'});
-  const l=back((v-3.0)/.7);S(L,{opacity:cl((v-3.0)/.2),transform:`scale(${Math.max(l,0)}) translateY(${-60*io((v-3.9)/.6)}px)`});
-  const o=out((v-4.1)/.5);S(e,{opacity:o,transform:`translateY(${(1-o)*50}px)`});
-  const g=back((v-7.4)/.6);S(x,{opacity:cl((v-7.4)/.2),transform:`scale(${Math.max(0,g)*(1+.025*Math.sin(v*7))})`});
-  minis.forEach((m,i)=>{const k=out((v-5.3-i*.14)/.9),col=i%2?1:-1,row=Math.floor(i/2)-1;const X=col*(700+(row==0?70:0)),Y=row*335;
-   S(m,{opacity:cl((v-5.3-i*.14)/.2),transform:`perspective(1600px) translate(${X*k}px,${Y*k+Math.sin(v*1.3+i)*9}px) rotateY(${-col*22*k}deg) rotateZ(${col*row*4*k}deg) scale(${mix(.3,1,k)})`,zIndex:0})});
+  const l=back((v-3.2)/.7);S(L,{opacity:cl((v-3.2)/.2),transform:`scale(${Math.max(l,0)}) translateY(${-60*io((v-4.1)/.6)}px)`});
+  const o=out((v-4.5)/.5);S(e,{opacity:o,transform:`translateY(${(1-o)*50}px)`});
+  const g=back((v-8.0)/.6);S(x,{opacity:cl((v-8.0)/.2),transform:`scale(${Math.max(0,g)*(1+.025*Math.sin(v*7))})`});
+  const cq=back((v-9.7)/.6);S(cp,{opacity:cl((v-9.7)/.2),transform:`scale(${Math.max(0,cq)})`,zIndex:2});
+  minis.forEach((m,i)=>{const k=out((v-6.4-i*.14)/.9),col=i%2?1:-1,row=Math.floor(i/2)-1;const X=col*(700+(row==0?70:0)),Y=row*335;
+   S(m,{opacity:cl((v-6.4-i*.14)/.2),transform:`perspective(1600px) translate(${X*k}px,${Y*k+Math.sin(v*1.3+i)*9}px) rotateY(${-col*22*k}deg) rotateZ(${col*row*4*k}deg) scale(${mix(.3,1,k)})`,zIndex:0})});
   [q,L,e,x].forEach(n=>n.style.zIndex=2)}}
 function outro(s,r){
  const land=E(r,'win');S(land,{left:'410px',top:'130px',width:'1100px'});land.innerHTML=`<img src="${P('landing')}" style="width:1100px;display:block">`;

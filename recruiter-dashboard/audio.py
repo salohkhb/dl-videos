@@ -54,8 +54,8 @@ for t in C['scan']:
     q=tt(2.2);add(fx,np.sin(2*np.pi*(500*q+260*q*q))*np.sin(np.pi*q/2.2)*.5*(1+np.sin(2*np.pi*14*q)),t,.045)
 for t in C['confetti']:
     for i,m in enumerate((74,78,81,86,90)): add(fx,pluck(m+12,.9),t+i*.07,.13,(-.4,.4)[i%2])
-v0=C['vo'][0][1]; add(fx,boom(),v0+3.0,.3);add(fx,whoosh(.8),v0+2.6,.4)
-for i in range(6): add(fx,whoosh(.35,900,4500),v0+5.2+i*.14,.13,(-.7,.7)[i%2])
+v0=C['vo'][0][1]; add(fx,boom(),v0+3.2,.3);add(fx,whoosh(.8),v0+2.8,.4)
+for i in range(6): add(fx,whoosh(.35,900,4500),v0+6.3+i*.14,.13,(-.7,.7)[i%2])
 vo=np.zeros(N)
 for i,t in C['vo']:
     w=wave.open(f'assets/vo/{i}.wav');x=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.;x=lp(x,75,2,'high')

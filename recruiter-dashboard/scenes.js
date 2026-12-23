@@ -1,9 +1,11 @@
 // Every section of the recruiter dashboard. Times (t) are seconds after the voice line starts.
 // Coordinates are in page pixels (pop/cur) - they follow the scroll automatically.
 // layout: R = window right, L = window left, F = full width with captions below.
+// plan: lowest subscription that includes the section, as listed on the platform's Abonnement page
+// (0 Gratuit, 1 Premium, 2 Corporate). Sections that page does not list have no plan badge.
 window.SCENES=[
 {id:'hook',kind:'intro'},
-{id:'dashboard',icon:'layout-dashboard',title:'Tableau de bord',ui:'dash',page:'dash',layout:'R',bg:'navy',nav:167,steps:[
+{id:'dashboard',plan:0,icon:'layout-dashboard',title:'Tableau de bord',ui:'dash',page:'dash',layout:'R',bg:'navy',nav:167,steps:[
  {t:0},
  {t:1.9,cam:[1110,440,1.18],cur:[270,340]},
  {t:3.6,pop:[108,184,316,316],cur:[300,400]},
@@ -12,14 +14,14 @@ window.SCENES=[
  {t:7.4,pop:[1151,184,317,316],cur:[1350,400]},
  {t:8.5,scroll:520,cam:[1000,520,1.18],cur:[620,820],pop:[108,551,893,822]}],
  tips:[[1.6,'كلش قدّامك'],[3.6,'العروض و الترشيحات'],[5.5,'تحليل الذكاء الاصطناعي'],[8.5,'آخر المترشحين']]},
-{id:'offres',icon:'briefcase',title:'Mes offres',ui:'offres',page:'offres',layout:'L',bg:'light',nav:227,steps:[
+{id:'offres',plan:0,icon:'briefcase',title:'Mes offres',ui:'offres',page:'offres',layout:'L',bg:'light',nav:227,steps:[
  {t:0},
  {t:1.0,cam:[660,480,1.35],pop:[119,168,424,594],cur:[330,330]},
  {t:3.9,cam:[660,580,1.75],pop:[167,477,154,113],cur:[260,560]},
  {t:5.2,pop:[340,477,154,113],cur:[430,560]},
  {t:6.8,cam:[660,680,1.75],pop:[336,636,160,82],cur:[374,682],click:7.5}],
  tips:[[1.0,'ڨاع العروض تاعك'],[3.9,'شحال من <b>candidature</b>'],[5.2,'نسبة <b>le match</b>'],[6.8,'تعديل ولا حذف بكليك']]},
-{id:'candidatures',icon:'users',title:'Candidatures',ui:'cand',page:'cand',layout:'F',bg:'navy',nav:287,steps:[
+{id:'candidatures',plan:0,icon:'users',title:'Candidatures',ui:'cand',page:'cand',layout:'F',bg:'navy',nav:287,steps:[
  {t:0},
  {t:1.0,scroll:200,cam:[1110,520,1.12],cur:[500,560]},
  {t:3.0,pop:[905,362,150,713],cur:[985,520]},
@@ -29,7 +31,7 @@ window.SCENES=[
  {t:7.8,pop:[1386,382,57,62],cur:[1414,418]},
  {t:8.5,cam:[1110,520,1.05],cur:[1200,700]}],
  tips:[[1.0,'المترشحين تاع كل عرض'],[3.0,'مرتّبين حسب <b>le match</b>'],[5.0,'<b>CV</b> و ميساج'],[7.1,'قبول ولا رفض']]},
-{id:'filtre',icon:'cpu',title:'Filtre IA',ui:'filtre',page:'filtreA',layout:'R',bg:'violet',nav:407,scan:[3.3,5.6],steps:[
+{id:'filtre',plan:1,icon:'cpu',title:'Filtre IA',ui:'filtre',page:'filtreA',layout:'R',bg:'violet',nav:407,scan:[3.3,5.6],steps:[
  {t:0},
  {t:1.6,scroll:134,cam:[1110,560,1.12],cur:[1000,430]},
  {t:3.3,pop:[108,436,1359,555],cur:[1408,491]},
@@ -39,7 +41,7 @@ window.SCENES=[
  {t:8.8,pop:[790,866,650,410],cur:[1100,1000],cam:[1400,600,1.35]},
  {t:10.2,scroll:430,pop:[1010,570,430,165],cur:[1250,660],cam:[1450,360,1.5]}],
  tips:[[3.2,'يقرا <b>les CV</b> في بلاصتك'],[6.4,'<b>Score</b> لكل مترشح'],[7.6,'نقاط القوة و الضعف'],[10.2,'<b>Recommandation</b> واضحة']]},
-{id:'publier',icon:'circle-plus',title:'Publier une offre',ui:'post',page:'post',layout:'L',bg:'orange',nav:552,confetti:8.8,
+{id:'publier',plan:0,icon:'circle-plus',title:'Publier une offre',ui:'post',page:'post',layout:'L',bg:'orange',nav:552,confetti:8.8,
  type:[[1.7,.8,[190,448,1190,50],'Commercial(e) terrain'],[2.8,.5,[190,598,520,46],'Commerce & Vente'],[3.6,.5,[830,598,520,46],'25 - Constantine']],steps:[
  {t:0},
  {t:1.4,scroll:260,cam:[1110,420,1.16],pop:[158,400,1260,120],cur:[420,475]},
@@ -53,10 +55,12 @@ window.SCENES=[
 {id:'abonnement',icon:'gem',title:'Abonnement',ui:'abo',page:'abo',layout:'F',bg:'navy',nav:612,steps:[
  {t:0},
  {t:2.1,cam:[1110,500,1.1],pop:[108,24,426,774],cur:[380,300]},
- {t:3.8,pop:[572,24,430,790],cur:[840,300]},
- {t:4.5,pop:[1040,18,430,800],cur:[1300,300]},
- {t:6.0,scroll:910,cam:[1110,560,1.14],pop:[108,1231,1361,534],cur:[800,1520]}],
- tips:[[2.1,'<b>Gratuit</b> باش تبدا'],[3.8,'<b>Premium</b>'],[4.4,'<b>Corporate</b> على المقاس'],[6.0,'<b>Annonces</b> بالوحدة']]},
+ {t:5.1,pop:[572,24,430,790],cur:[840,300]},
+ {t:6.6,cam:[1110,560,1.3],pop:[602,472,300,78],cur:[860,512]},
+ {t:9.4,cam:[1110,500,1.1],pop:[1040,18,430,800],cur:[1300,300]},
+ {t:11.8,cam:[1350,600,1.3],pop:[1068,545,320,112],cur:[1330,600]},
+ {t:15.3,scroll:910,cam:[1110,560,1.14],pop:[108,1231,1361,534],cur:[800,1520]}],
+ tips:[[2.1,'<b>Gratuit</b>: عروض و ترشيحات'],[5.1,'<b>Premium</b> يزيد <b>Filtre IA</b>'],[9.4,'<b>Corporate</b>: كلش'],[15.3,'<b>Annonces</b> بالوحدة']]},
 {id:'profil',icon:'building-2',title:'Profil Entreprise',ui:'profil',page:'profil',layout:'R',bg:'light',nav:672,steps:[
  {t:0},
  {t:2.3,cam:[800,480,1.4],pop:[155,228,240,315],cur:[290,370]},
@@ -64,7 +68,7 @@ window.SCENES=[
  {t:4.1,cam:[1000,600,1.3],pop:[428,526,490,116],cur:[700,595]},
  {t:4.9,scroll:200,cam:[1110,560,1.14],pop:[155,685,1264,212],cur:[700,790]}],
  tips:[[1.0,'الواجهة تاعك'],[2.3,'<b>Logo</b> و <b>secteur</b>'],[4.1,'المدينة و التعريف'],[6.0,'واش يشوفو المترشحين']]},
-{id:'repertoire',icon:'book-open',title:'Répertoire CV',ui:'rep',page:'rep',layout:'L',bg:'navy',nav:406,steps:[
+{id:'repertoire',plan:1,icon:'book-open',title:'Répertoire CV',ui:'rep',page:'rep',layout:'L',bg:'navy',nav:406,steps:[
  {t:0},
  {t:1.0,scroll:330,cam:[1110,560,1.1],cur:[700,800]},
  {t:3.0,scroll:120,cam:[1110,470,1.18],pop:[108,342,1360,203],cur:[300,403],click:3.3},
@@ -78,12 +82,12 @@ window.SCENES=[
  {t:4.0,scroll:380,cur:[800,900]},
  {t:5.2,scroll:760,cur:[700,1000],pop:[570,1114,434,312]}],
  tips:[[.4,'ما تستناش المترشحين'],[2.5,'حوّس في كامل <b>la plateforme</b>'],[4.2,'حتى بلا <b>candidature</b>']]},
-{id:'oral',icon:'mic',title:'Présentations orales',ui:'oral',page:'oral',layout:'R',bg:'violet',nav:526,wave:true,steps:[
+{id:'oral',plan:2,icon:'mic',title:'Présentations orales',ui:'oral',page:'oral',layout:'R',bg:'violet',nav:526,wave:true,steps:[
  {t:0},
  {t:1.4,cam:[1110,400,1.2],pop:[102,158,1370,156],cur:[600,250]},
  {t:3.8,pop:[102,357,1370,100],cur:[1300,405]}],
  tips:[[1.4,'التقديم الشفهي'],[3.8,'مهارات التواصل'],[5.0,'الثقة في النفس']]},
-{id:'quiz',icon:'award',title:'Résultats Quiz',ui:'quiz',page:'quiz',layout:'L',bg:'light',nav:586,steps:[
+{id:'quiz',plan:2,icon:'award',title:'Résultats Quiz',ui:'quiz',page:'quiz',layout:'L',bg:'light',nav:586,steps:[
  {t:0},
  {t:1.0,scroll:230,cam:[1110,560,1.14],pop:[632,581,182,550],cur:[720,650]},
  {t:3.0,pop:[1080,581,150,550],cur:[1150,650]},
@@ -91,7 +95,7 @@ window.SCENES=[
  {t:4.3,full:'modal',cam:[952,300,1.35],cur:[330,170],popAbs:[505,226,296,100]},
  {t:5.4,cam:[952,740,1.45],popAbs:[560,684,798,264],cur:[640,740]}],
  tips:[[1.0,'النقطة تاع كل مترشح'],[2.9,'<b>Le classement</b>'],[4.4,'تحليل كل جواب'],[6.2,'سؤال بسؤال']]},
-{id:'preselection',icon:'star',title:'Présélection',ui:'pre',page:'pre',layout:'F',bg:'navy',nav:646,steps:[
+{id:'preselection',plan:2,icon:'star',title:'Présélection',ui:'pre',page:'pre',layout:'F',bg:'navy',nav:646,steps:[
  {t:0},
  {t:.9,scroll:260,cam:[1110,520,1.1],pop:[108,351,1360,205],cur:[500,470]},
  {t:2.9,scroll:560,pop:[139,625,1296,528],cur:[700,800]},

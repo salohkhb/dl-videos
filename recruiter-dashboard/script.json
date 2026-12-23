@@ -1,17 +1,62 @@
 [
-{"id":"hook","text":"عندك شركة، و تحوّس على الناس اللي يليقو بيك؟ مع Dar L'emploi، التوظيف ولّى ساهل! أرواح نكتاشفو مع بعض l'espace recruteur."},
-{"id":"dashboard","text":"هذا هو le tableau de bord. غير تدخل، تشوف كلش قدّامك: العروض تاعك، الترشيحات، شحال حلّل الذكاء الاصطناعي، و شحال وظّفت. و لتحت، آخر المترشحين اللي بعثولك."},
-{"id":"offres","text":"في Mes offres، تسيّر ڨاع العروض تاعك. كل عرض تشوف فيه شحال من candidature، و نسبة le match. و تقدر تعدّلو ولا تحيّه بكليك واحد."},
-{"id":"candidatures","text":"في Candidatures، تلقى المترشحين تاع كل عرض، مرتّبين حسب le match. تفتح le CV، تبعث ميساج، تقبل ولا ترفض، كلش من بلاصة وحدة!"},
-{"id":"filtre","text":"و هنا تبان القوة الحقيقية: le Filtre IA! الذكاء الاصطناعي يقرا les CV في بلاصتك، و يعطيك لكل واحد score، نقاط القوة، نقاط الضعف، و حتى recommandation."},
-{"id":"publier","text":"حاب تنشر عرض جديد؟ دخّل le poste، le secteur، la wilaya، و نوع العقد. زيد الوصف و الشروط، و اضغط على Publier l'offre. و خلاص!"},
-{"id":"abonnement","text":"في Abonnement، تختار الباقة اللي تساعدك: Gratuit باش تبدا، Premium، ولا Corporate على المقاس. و إلا حبيت، تشري غير les annonces اللي تحتاجهم."},
-{"id":"profil","text":"Profil Entreprise هو الواجهة تاعك: le logo، le secteur، المدينة، و التعريف بالشركة. هذا واش يشوفو المترشحين."},
-{"id":"repertoire","text":"في Répertoire CV، تلقى كل les CV اللي وصلوك مجموعين. تفلتر، ترتّب، و تلقى واش تحوّس في ثواني."},
-{"id":"base","text":"و ما تستناش المترشحين يجو ليك! في Base de CV، تحوّس في كامل la plateforme، حتى على ناس ما بعثولكش candidature."},
-{"id":"oral","text":"مع Présentations orales، تتبّع التقديم الشفهي تاع المترشحين: مهارات التواصل، و الثقة في النفس."},
-{"id":"quiz","text":"و في Résultats Quiz، تشوف النقطة تاع كل مترشح، le classement، و تحليل الذكاء الاصطناعي لكل جواب، سؤال بسؤال."},
-{"id":"preselection","text":"Présélection ترتّبلك المترشحين حسب كل عرض. تقارن بيناتهم، و تختار الأحسن بكل ثقة."},
-{"id":"parametres","text":"و في Paramètres، بدّل اللغة: فرنسية ولا عربية. و استدعي الفريق تاعك، باش تخدمو مع بعض في نفس الحساب."},
-{"id":"outro","text":"Dar L'emploi، الدار اللي يتلاقاو فيها الشركات و المواهب. سجّل ضرك على darlemploi.dz، و وظّف بذكاء!"}
+ {
+  "id": "hook",
+  "text": "عندك شركة، و تحوّس على الناس اللي يليقو بيك؟ مع Dar L'emploi، التوظيف ولّى ساهل! أرواح نكتاشفو مع بعض l'espace recruteur، في le compte Corporate، اللي فيه كلش."
+ },
+ {
+  "id": "dashboard",
+  "text": "هذا هو le tableau de bord. غير تدخل، تشوف كلش قدّامك: العروض تاعك، الترشيحات، شحال حلّل الذكاء الاصطناعي، و شحال وظّفت. و لتحت، آخر المترشحين اللي بعثولك."
+ },
+ {
+  "id": "offres",
+  "text": "في Mes offres، تسيّر ڨاع العروض تاعك. كل عرض تشوف فيه شحال من candidature، و نسبة le match. و تقدر تعدّلو ولا تحيّه بكليك واحد."
+ },
+ {
+  "id": "candidatures",
+  "text": "في Candidatures، تلقى المترشحين تاع كل عرض، مرتّبين حسب le match. تفتح le CV، تبعث ميساج، تقبل ولا ترفض، كلش من بلاصة وحدة!"
+ },
+ {
+  "id": "filtre",
+  "text": "و هنا تبان القوة الحقيقية: le Filtre IA! الذكاء الاصطناعي يقرا les CV في بلاصتك، و يعطيك لكل واحد score، نقاط القوة، نقاط الضعف، و حتى recommandation."
+ },
+ {
+  "id": "publier",
+  "text": "حاب تنشر عرض جديد؟ دخّل le poste، le secteur، la wilaya، و نوع العقد. زيد الوصف و الشروط، و اضغط على Publier l'offre. و خلاص!"
+ },
+ {
+  "id": "abonnement",
+  "text": "في Abonnement، كاين ثلاث باقات. Gratuit: تنشر العروض، و تسيّر الترشيحات. Premium: يزيدلك le Filtre IA، و Répertoire CV. و Corporate، اللي راك تشوف فيه ضرك: يزيد les Quiz، les présentations orales، و la présélection. و تقدر تشري les annonces بالوحدة."
+ },
+ {
+  "id": "profil",
+  "text": "Profil Entreprise هو الواجهة تاعك: le logo، le secteur، المدينة، و التعريف بالشركة. هذا واش يشوفو المترشحين."
+ },
+ {
+  "id": "repertoire",
+  "text": "في Répertoire CV، تلقى كل les CV اللي وصلوك مجموعين. تفلتر، ترتّب، و تلقى واش تحوّس في ثواني."
+ },
+ {
+  "id": "base",
+  "text": "و ما تستناش المترشحين يجو ليك! في Base de CV، تحوّس في كامل la plateforme، حتى على ناس ما بعثولكش candidature."
+ },
+ {
+  "id": "oral",
+  "text": "مع Présentations orales، تتبّع التقديم الشفهي تاع المترشحين: مهارات التواصل، و الثقة في النفس."
+ },
+ {
+  "id": "quiz",
+  "text": "و في Résultats Quiz، تشوف النقطة تاع كل مترشح، le classement، و تحليل الذكاء الاصطناعي لكل جواب، سؤال بسؤال."
+ },
+ {
+  "id": "preselection",
+  "text": "Présélection ترتّبلك المترشحين حسب كل عرض. تقارن بيناتهم، و تختار الأحسن بكل ثقة."
+ },
+ {
+  "id": "parametres",
+  "text": "و في Paramètres، بدّل اللغة: فرنسية ولا عربية. و استدعي الفريق تاعك، باش تخدمو مع بعض في نفس الحساب."
+ },
+ {
+  "id": "outro",
+  "text": "Dar L'emploi، الدار اللي يتلاقاو فيها الشركات و المواهب. سجّل ضرك على darlemploi.dz، و وظّف بذكاء!"
+ }
 ]
