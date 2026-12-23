@@ -1,7 +1,9 @@
 """Original music bed + sound effects + voice mix -> build/mix.wav (all synthesised here, royalty free)."""
-import json,wave,os,subprocess,numpy as np
+import json,wave,os,sys,subprocess,numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
-SR=48000;C=json.load(open('cues.json'));N=int((C['total']+.1)*SR);rng=np.random.default_rng(7);os.makedirs('build',exist_ok=True)
+# python3 audio.py            -> full video | python3 audio.py <section id> -> its 9:16 clip
+VID=sys.argv[1] if len(sys.argv)>1 else None;CUE=f'build/v/{VID}.json' if VID else 'cues.json';OUT=f'build/v/{VID}' if VID else 'build/mix'
+SR=48000;C=json.load(open(CUE));N=int((C['total']+.1)*SR);rng=np.random.default_rng(7);os.makedirs('build',exist_ok=True)
 def lp(x,f,o=2,t='low'): return sosfilt(butter(o,f,t,fs=SR,output='sos'),x)
 def add(b,x,t,g=1,pan=0):
     i=int(t*SR)
@@ -12,6 +14,7 @@ def add(b,x,t,g=1,pan=0):
 tt=lambda d:np.arange(int(d*SR))/SR
 f=lambda m:440*2**((m-69)/12)
 mus=np.zeros((2,N));beat=60/106;bar=4*beat;prog=[(50,[62,66,69,73]),(45,[61,64,69,71]),(47,[62,66,71,74]),(43,[62,67,71,74])]
+if VID: k=[0,2,-2,3,-1][sum(map(ord,VID))%5];prog=[(r+k,[c+k for c in ch]) for r,ch in prog] # each clip in its own key
 def pad(ns,d):
     t=tt(d+.5);x=0
     for m in ns:
@@ -25,7 +28,7 @@ def kick(): t=tt(.32);return np.sin(2*np.pi*(46*t+38*(1-np.exp(-t*32))/10))*np.e
 def clap(): t=tt(.2);return lp(rng.standard_normal(len(t)),[1100,5200],2,'band')*np.exp(-t*24)
 def hat(): t=tt(.06);return lp(rng.standard_normal(len(t)),7500,2,'high')*np.exp(-t*75)
 K,CL,H=kick(),clap(),hat();T0=C['cuts'][0][0];nb=int(C['total']/bar)+1;off=T0-round(T0/bar)*bar
-arp=[0,2,1,3,2,1,3,2];endb=C['vo'][-1][1]+6.8
+arp=[0,2,1,3,2,1,3,2];endb=C['vo'][-1][1]+(3.7 if VID else 6.8)
 for b in range(-1,nb):
     t0=off+b*bar;root,ch=prog[b%4];full=t0>=T0-.1 and t0<endb
     add(mus,pad(ch,bar),t0,1.0)
@@ -54,8 +57,10 @@ for t in C['scan']:
     q=tt(2.2);add(fx,np.sin(2*np.pi*(500*q+260*q*q))*np.sin(np.pi*q/2.2)*.5*(1+np.sin(2*np.pi*14*q)),t,.045)
 for t in C['confetti']:
     for i,m in enumerate((74,78,81,86,90)): add(fx,pluck(m+12,.9),t+i*.07,.13,(-.4,.4)[i%2])
-v0=C['vo'][0][1]; add(fx,boom(),v0+2.7,.18);add(fx,whoosh(.8),v0+2.2,.25)
-for i in range(6): add(fx,whoosh(.35,900,4500),v0+5.1+i*.14,.13,(-.7,.7)[i%2])
+v0=C['vo'][0][1]
+if VID: add(fx,boom(),.02,.3);add(fx,whoosh(.7),-.2,.3)
+else: add(fx,boom(),v0+2.7,.18);add(fx,whoosh(.8),v0+2.2,.25)
+for i in range(0 if VID else 6): add(fx,whoosh(.35,900,4500),v0+5.1+i*.14,.13,(-.7,.7)[i%2])
 vo=np.zeros(N)
 for i,t in C['vo']:
     w=wave.open(f'assets/vo/{i}.wav');x=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.;x=lp(x,75,2,'high')
@@ -64,10 +69,10 @@ for i,t in C['vo']:
 env=np.sqrt(sosfilt(butter(1,12,fs=SR,output='sos'),vo**2).clip(1e-9));vo=vo*np.minimum(1,(.14/env))**.35;vo=vo+.12*lp(vo,3500,1,'high')
 act=(env>.012).astype(float);k=int(.35*SR);act=np.convolve(act[::48],np.ones(k//48)/(k//48),'same').clip(0,1);duck=1-.58*np.minimum(1,np.interp(np.arange(N),np.arange(len(act))*48,act)*1.6)
 m=np.stack([vo,vo])*1.0+mus*.62*duck+fx*.42*(1-(1-duck)*.4)
-fo=np.ones(N);n=int(1.4*SR);fo[-n:]=np.linspace(1,0,n)**1.5;m*=fo;m=np.tanh(m*1.05)
+fo=np.ones(N);n=int((.8 if VID else 1.4)*SR);fo[-n:]=np.linspace(1,0,n)**1.5;m*=fo;m=np.tanh(m*1.05)
 def save(p,x):
     w=wave.open(p,'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x.T.clip(-1,1)*32767).astype(np.int16).tobytes());w.close()
-save('build/pre.wav',m)
+save(OUT+'_pre.wav',m)
 rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);s=act_i=np.interp(np.arange(N),np.arange(len(act))*48,act)>.9
 print('under voice: vo %.1f dB, music %.1f dB, fx %.1f'%(rms(vo[s]),rms((mus*.62*duck)[:,s]),rms((fx*.42)[:,s])))
-subprocess.run('ffmpeg -v error -y -i build/pre.wav -af loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000 build/mix.wav',shell=True,check=True)
+subprocess.run(f'ffmpeg -v error -y -i {OUT}_pre.wav -af loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000 {OUT}.wav',shell=True,check=True)

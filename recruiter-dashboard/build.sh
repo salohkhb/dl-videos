@@ -1,5 +1,5 @@
 #!/bin/bash
-# Full render: frames in 4 parallel parts, then audio mix and mux.
+# Full render: frames in 4 parallel parts, then audio mix and mux. Vertical clips: ./build_vertical.sh
 set -e; cd "$(dirname "$0")"; mkdir -p build; node render.mjs cues; python3 audio.py
 F=$(node -p "Math.round(JSON.parse(require('fs').readFileSync('cues.json')).total*30)")
 P=(); for i in 0 1 2 3; do node render.mjs seg build/p$i.mp4 $((F*i/4)) $((F*(i+1)/4)) & P+=($!); done

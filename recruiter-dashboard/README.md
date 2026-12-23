@@ -11,3 +11,13 @@ Motion-graphics edit of the dashboard screen recording, with an French female vo
 - `./build.sh`: full render to `../output/recruiter-dashboard.mp4`. Needs node + playwright, ffmpeg, python3 with numpy and scipy
 
 Candidate and team names, emails, photos and the phone number in the plates are fictitious demo data, not the real ones from the recording.
+
+## Vertical 9:16 clips (Reels / TikTok)
+
+`./build_vertical.sh [section ids]` renders one stand-alone 1080x1920 clip per section into `../output/reels/`
+(spoken hook, the section with word-by-word subtitles, call to action). Preview: `index.html?v=<section id>`.
+
+- `hooks.json` hook lines, `assets/vo/hooks/` their voice clips (`_cta`, `_parametres` are cut from the main voice-over)
+- `vertical.js` layout, camera and subtitles; `vsteps.js` tighter highlights for the narrow frame
+- `tools/align.py` writes `words.js`, the measured time of every spoken word (run again after changing a voice clip)
+- Text stays clear of the areas covered by the app's own buttons and caption (top 190 px, bottom 370 px)
