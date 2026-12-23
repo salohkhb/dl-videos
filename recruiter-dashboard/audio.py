@@ -45,7 +45,7 @@ def whoosh(d=.95,lo=300,hi=5200):
         fc=lo*(hi/lo)**np.sin(np.pi*min(1,i/B));w=np.zeros(len(t));c=i*L;idx=np.arange(max(0,c-L),min(len(t),c+L));w[idx]=1-abs(idx-c)/L;o+=lp(n,[fc*.6,min(fc*1.6,20000)],2,'band')*w
     return o*np.sin(np.pi*t/d)**2
 def boom(): t=tt(.7);return np.sin(2*np.pi*(42*t+5*(1-np.exp(-t*14))))*np.exp(-t*6)
-for i,(t,k) in enumerate(C['cuts']): add(fx,whoosh(.95,250+60*(i%4),4200+500*(i%3)),t-.52,.55,(-.3,.3)[i%2]);add(fx,boom(),t+.02,.22)
+for i,(t,k) in enumerate(C['cuts']): add(fx,whoosh(1.7,180+30*(i%4),1700+200*(i%3)),t-.85,.42,(-.25,.25)[i%2]);[add(fx,pluck(m+12,1.4),t-.1+j*.11,.035,(-.4,.4)[j%2]) for j,m in enumerate((74,78,81))]
 def click(): t=tt(.05);return lp(rng.standard_normal(len(t)),[1800,6000],2,'band')*np.exp(-t*160)+.4*np.sin(2*np.pi*1500*t)*np.exp(-t*170)
 def blip(m): t=tt(.16);return np.sin(2*np.pi*f(m)*t)*np.exp(-t*30)*np.minimum(1,t/.003)
 for t in C['clicks']: add(fx,click(),t,.35)
@@ -54,8 +54,8 @@ for t in C['scan']:
     q=tt(2.2);add(fx,np.sin(2*np.pi*(500*q+260*q*q))*np.sin(np.pi*q/2.2)*.5*(1+np.sin(2*np.pi*14*q)),t,.045)
 for t in C['confetti']:
     for i,m in enumerate((74,78,81,86,90)): add(fx,pluck(m+12,.9),t+i*.07,.13,(-.4,.4)[i%2])
-v0=C['vo'][0][1]; add(fx,boom(),v0+3.2,.3);add(fx,whoosh(.8),v0+2.8,.4)
-for i in range(6): add(fx,whoosh(.35,900,4500),v0+6.3+i*.14,.13,(-.7,.7)[i%2])
+v0=C['vo'][0][1]; add(fx,boom(),v0+2.7,.18);add(fx,whoosh(.8),v0+2.2,.25)
+for i in range(6): add(fx,whoosh(.35,900,4500),v0+5.1+i*.14,.13,(-.7,.7)[i%2])
 vo=np.zeros(N)
 for i,t in C['vo']:
     w=wave.open(f'assets/vo/{i}.wav');x=np.frombuffer(w.readframes(w.getnframes()),np.int16)/32768.;x=lp(x,75,2,'high')

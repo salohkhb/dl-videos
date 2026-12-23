@@ -1,6 +1,6 @@
-# Dar L'emploi: recruiter dashboard explainer (1920x1080, ~2:37)
+# Dar L'emploi: recruiter dashboard explainer (1920x1080, ~2:48)
 
-Motion-graphics edit of the dashboard screen recording, with an Algerian Darija female voice-over.
+Motion-graphics edit of the dashboard screen recording, with an French female voice-over and French captions.
 
 - `script.json`: voice-over text, one entry per section
 - `scenes.js`: what happens in each section (camera, highlights, cursor, captions) and the transition list

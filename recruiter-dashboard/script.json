@@ -1,62 +1,62 @@
 [
  {
   "id": "hook",
-  "text": "عندك شركة، و تحوّس على الناس اللي يليقو بيك؟ مع Dar L'emploi، التوظيف ولّى ساهل! أرواح نكتاشفو مع بعض l'espace recruteur، في le compte Corporate، اللي فيه كلش."
+  "text": "Vous cherchez les bons talents pour votre entreprise ? Avec Dar L'emploi, recruter devient simple ! Découvrons ensemble l'espace recruteur, avec le compte Corporate : le plus complet."
  },
  {
   "id": "dashboard",
-  "text": "هذا هو le tableau de bord. غير تدخل، تشوف كلش قدّامك: العروض تاعك، الترشيحات، شحال حلّل الذكاء الاصطناعي، و شحال وظّفت. و لتحت، آخر المترشحين اللي بعثولك."
+  "text": "Voici votre tableau de bord. Dès la connexion, tout est là : vos offres actives, vos candidatures, les profils analysés par l'IA, et vos recrutements. Juste en dessous, les derniers candidats qui ont postulé."
  },
  {
   "id": "offres",
-  "text": "في Mes offres، تسيّر ڨاع العروض تاعك. كل عرض تشوف فيه شحال من candidature، و نسبة le match. و تقدر تعدّلو ولا تحيّه بكليك واحد."
+  "text": "Dans Mes offres, vous gérez toutes vos annonces. Pour chacune, vous voyez le nombre de candidatures et, ici en Corporate, le score de match. Modifiez ou supprimez en un clic."
  },
  {
   "id": "candidatures",
-  "text": "في Candidatures، تلقى المترشحين تاع كل عرض، مرتّبين حسب le match. تفتح le CV، تبعث ميساج، تقبل ولا ترفض، كلش من بلاصة وحدة!"
+  "text": "Dans Candidatures, retrouvez les candidats de chaque offre. En Corporate, ils sont classés par score de match. Ouvrez le CV, envoyez un message, acceptez ou refusez : tout se fait au même endroit."
  },
  {
   "id": "filtre",
-  "text": "و هنا تبان القوة الحقيقية: le Filtre IA! الذكاء الاصطناعي يقرا les CV في بلاصتك، و يعطيك لكل واحد score، نقاط القوة، نقاط الضعف، و حتى recommandation."
+  "text": "Et voici toute la puissance du Filtre IA ! L'intelligence artificielle lit les CV à votre place, et donne à chaque candidat un score, ses points forts, ses points faibles, et même une recommandation."
  },
  {
   "id": "publier",
-  "text": "حاب تنشر عرض جديد؟ دخّل le poste، le secteur، la wilaya، و نوع العقد. زيد الوصف و الشروط، و اضغط على Publier l'offre. و خلاص!"
+  "text": "Une nouvelle offre à publier ? Indiquez le poste, le secteur, la wilaya, et le type de contrat. Ajoutez la description et les exigences, puis cliquez sur Publier l'offre. Et voilà !"
  },
  {
   "id": "abonnement",
-  "text": "في Abonnement، كاين ثلاث باقات. Gratuit: تنشر العروض، و تسيّر الترشيحات. Premium: يزيدلك le Filtre IA، و Répertoire CV. و Corporate، اللي راك تشوف فيه ضرك: يزيد les Quiz، les présentations orales، و la présélection. و تقدر تشري les annonces بالوحدة."
+  "text": "Côté abonnement, trois formules. Gratuit : vous publiez vos offres et gérez vos candidatures. Premium ajoute le Filtre IA et le Répertoire de CV. Et Corporate, que vous découvrez ici, ajoute les quiz, les présentations orales et la présélection. Vous pouvez aussi acheter des annonces à l'unité."
  },
  {
   "id": "profil",
-  "text": "Profil Entreprise هو الواجهة تاعك: le logo، le secteur، المدينة، و التعريف بالشركة. هذا واش يشوفو المترشحين."
+  "text": "Le Profil Entreprise, c'est votre vitrine : votre logo, votre secteur, votre ville et votre présentation. C'est ce que voient les candidats."
  },
  {
   "id": "repertoire",
-  "text": "في Répertoire CV، تلقى كل les CV اللي وصلوك مجموعين. تفلتر، ترتّب، و تلقى واش تحوّس في ثواني."
+  "text": "Le Répertoire CV rassemble tous les CV reçus. Filtrez, triez, et trouvez le bon profil en quelques secondes."
  },
  {
   "id": "base",
-  "text": "و ما تستناش المترشحين يجو ليك! في Base de CV، تحوّس في كامل la plateforme، حتى على ناس ما بعثولكش candidature."
+  "text": "N'attendez plus que les candidats viennent à vous ! Avec la Base de CV, cherchez dans toute la plateforme, même parmi ceux qui n'ont pas postulé chez vous."
  },
  {
   "id": "oral",
-  "text": "مع Présentations orales، تتبّع التقديم الشفهي تاع المترشحين: مهارات التواصل، و الثقة في النفس."
+  "text": "Avec les présentations orales, évaluez la communication et la confiance de vos candidats."
  },
  {
   "id": "quiz",
-  "text": "و في Résultats Quiz، تشوف النقطة تاع كل مترشح، le classement، و تحليل الذكاء الاصطناعي لكل جواب، سؤال بسؤال."
+  "text": "Dans Résultats Quiz, consultez la note de chaque candidat, le classement, et l'analyse de l'IA, réponse par réponse."
  },
  {
   "id": "preselection",
-  "text": "Présélection ترتّبلك المترشحين حسب كل عرض. تقارن بيناتهم، و تختار الأحسن بكل ثقة."
+  "text": "La présélection classe les candidats pour chaque offre. Comparez-les, et choisissez les meilleurs en toute confiance."
  },
  {
   "id": "parametres",
-  "text": "و في Paramètres، بدّل اللغة: فرنسية ولا عربية. و استدعي الفريق تاعك، باش تخدمو مع بعض في نفس الحساب."
+  "text": "Enfin, dans les paramètres, choisissez votre langue, français ou arabe, et invitez votre équipe à travailler avec vous, sur le même compte."
  },
  {
   "id": "outro",
-  "text": "Dar L'emploi، الدار اللي يتلاقاو فيها الشركات و المواهب. سجّل ضرك على darlemploi.dz، و وظّف بذكاء!"
+  "text": "Dar L'emploi, la maison où recruteurs et candidats se rencontrent. Inscrivez-vous sur darlemploi.dz, et recrutez plus intelligemment !"
  }
 ]
