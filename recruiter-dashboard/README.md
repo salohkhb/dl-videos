@@ -23,10 +23,12 @@ Candidate and team names, emails, photos and the phone number in the plates are 
 - `tools/align.py` writes `words.js`, the measured time of every spoken word (run again after changing a voice clip)
 - Text stays clear of the areas covered by the app's own buttons and caption (top 190 px, bottom 370 px)
 
-## Fast 3D advertising cut (current `../output/recruiter-dashboard.mp4`, 1:48)
+## 3D film (current `../output/recruiter-dashboard.mp4`, about 1:52)
 
-`BPY=<python with bpy> ./build_ad.sh` (about an hour on 4 cores). `./build.sh` still makes the longer 2:48 version, as `recruiter-dashboard-long.mp4`.
+`BPY=<python with bpy> ./build_ad.sh` (about two hours on 4 cores, finished frames are reused). `./build.sh` still makes the longer 2:48 version, as `recruiter-dashboard-long.mp4`.
 
-- `ad.json` voice-over text, `assets/vo/ad/` clips, `ad.js` timing, keywords, opening and closing text (preview: `index.html?ad=1`)
-- `blender/opening.py` 3D opening and closing, `blender/transitions.py` the 14 changes of section (Blender 5.3, Cycles): both
-  sides of each cut are filmed by `render_ad.mjs tx` and used as moving pictures on the 3D objects, so 2D and 3D join exactly
+- `ad.json` voice-over text (voice Gacrux, one take cut into `assets/vo/ad/`), `ad.js` timing, keywords, e-mail sheets, opening and closing text (preview: `index.html?ad=1`)
+- `blender/silk.py` + `silk_loop.sh` looping satin backdrops, `blender/opening.py` opening and closing
+- `blender/transitions.py` the 14 changes of section: the window is filmed alone on a transparent ground (`render_ad.mjs tx`) and
+  becomes a flexible sheet in Blender (roll, twist, pleats, equaliser, podium...), while the 3D icon badge flips to the next section
+  and lands exactly on its place in the page

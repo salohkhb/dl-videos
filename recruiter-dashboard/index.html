@@ -84,7 +84,16 @@ svg.i{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:
 .hook{position:absolute;left:70px;right:70px;top:490px;height:440px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 28px;font-weight:700;font-size:106px;line-height:1.2;-webkit-text-stroke:3px currentColor;text-align:center}
 .hook span{white-space:nowrap}.orange{--hl:#14264f}
 .vert #prog{top:0;left:0;right:0;bottom:auto;height:10px;gap:0}.vert #prog div{border-radius:0}
-.adm #prog{display:none}
+.adm #prog,.adm .grid,.adm .blob{display:none}
+.adm .bg{inset:0}.adm .bg img{position:absolute;inset:0;width:1920px;height:1080px}
+.adm .dim{background:#16357c}
+[data-layer=win],[data-layer=win] body,[data-layer=text],[data-layer=text] body{background:transparent!important}
+[data-layer=win] .bg,[data-layer=win] .panel,[data-layer=text] .bg,[data-layer=text] .win,[data-layer=text] .ico,[data-layer=text] .mail,[data-layer=text] .conf{visibility:hidden!important}
+[data-layer=win] .win{box-shadow:none!important}
+.mail{position:absolute;left:1010px;top:300px;width:640px;border-radius:34px;background:#fff;color:#14264f;overflow:hidden;box-shadow:0 60px 130px rgba(4,12,40,.6),0 0 0 1px rgba(255,255,255,.6);z-index:5}
+.mh{display:flex;align-items:center;gap:22px;padding:26px 34px;color:#fff}.mh small{display:block;font-size:19px;letter-spacing:3px;font-weight:700;opacity:.9;margin-bottom:6px}.mh b{font-size:29px}
+.mb{padding:26px 34px 32px;font-size:25px;line-height:1.5;font-weight:600}.mb p{margin:18px 0}.to{border-bottom:2px solid #e4eaf5;padding-bottom:16px;font-weight:700}.to i{font-style:normal;color:#8a97b3;margin-right:16px}
+.chip{display:inline-flex;align-items:center;gap:14px;background:#fff3d6;color:#8a5a00;border-radius:18px;padding:12px 22px;font-weight:700;margin-bottom:22px}.snd{position:relative;height:66px;border-radius:33px;color:#fff;font-weight:700}.snd span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .kw{position:relative;height:210px;width:100%}.kw>div{position:absolute;left:0;top:0;right:0;font-weight:700;line-height:1.08;-webkit-text-stroke:3px currentColor;color:var(--ye);white-space:nowrap}
 .light .kw>div{color:#e8743a}.orange .kw>div{color:#14264f}
 .at{position:absolute;left:0;right:0;text-align:center;font-weight:700;color:#fff;-webkit-text-stroke:4px currentColor;text-shadow:0 10px 50px rgba(6,18,55,.85),0 2px 14px rgba(6,18,55,.6);white-space:nowrap}

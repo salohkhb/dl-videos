@@ -1,5 +1,5 @@
 // Deterministic renderer: window.render(t) draws the exact frame at time t.
-const VT=!!window.VID,VW=VT?1080:1920,VH=VT?1920:1080,AD=!!window.ADV,PRE=AD?.52:VT?.6:.85,POST=AD?.5:VT?.5:.75,TR=AD?1:VT?1.15:1.6,CAMT=AD?.85:1.15,CURT=AD?.7:.95; // voice lead-in, tail, transition length
+const VT=!!window.VID,VW=VT?1080:1920,VH=VT?1920:1080,AD=!!window.ADV,PRE=AD?.62:VT?.6:.85,POST=AD?.55:VT?.5:.75,TR=AD?1.2:VT?1.15:1.6,CAMT=AD?.85:1.15,CURT=AD?.7:.95; // voice lead-in, tail, transition length
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k;
 const sm=k=>{k=cl(k);return k*k*k*(k*(6*k-15)+10)};
 const io=k=>{k=cl(k);return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2},out=k=>1-Math.pow(1-cl(k),4);
@@ -16,13 +16,13 @@ const PLANS=p=>p==null?'':'<div class="plans">'+['Gratuit','Premium','Corporate'
 let T=0;SCENES.forEach(s=>{s.vf=s.vo||s.id;s.vo=VO[s.vf];s.pre=s.pre??PRE;s.start=T;s.dur=s.pre+s.vo+(s.post??POST)+(s.kind=='outro'?2.4:0);s.voAt=T+s.pre;T+=s.dur;s.end=T});
 window.TOTAL=T;const N=SCENES.filter(s=>!s.kind).length;
 
-function bg(root){const b=E(root,'bg');const bl=[['#a0646e',.55],['#6e785f',.4],['#2864c8',.5]].map(([c,o])=>{const e=E(b,'blob');S(e,{background:`radial-gradient(circle,${c},transparent 68%)`,opacity:o});return e});
+function bg(root,th){const b=E(root,'bg');if(AD)return window.adBg(b,th);const bl=[['#a0646e',.55],['#6e785f',.4],['#2864c8',.5]].map(([c,o])=>{const e=E(b,'blob');S(e,{background:`radial-gradient(circle,${c},transparent 68%)`,opacity:o});return e});
  const g=E(b,'grid'),dots=[...Array(26)].map((_,i)=>{const e=E(b,'dot'),r=3+rnd(i)*7;S(e,{width:r+'px',height:r+'px',opacity:.15+rnd(i+50)*.45});return e});
  return t=>{bl.forEach((e,i)=>S(e,{left:(i*VW/3-150+Math.sin(t*.35+i*2)*170)+'px',top:(i%2?VH*.55:-260)+Math.cos(t*.3+i)*130+'px'}));
   g.style.transform=`translate(${(t*14)%90}px,${(t*9)%90}px)`;
   dots.forEach((e,i)=>{const y=((rnd(i+9)*(VH+120)-t*(12+rnd(i)*34))%(VH+120)+VH+120)%(VH+120);S(e,{left:rnd(i+3)*(VW+100)+Math.sin(t*.6+i)*26+'px',top:y+'px'})})}}
 
-let idx=0;SCENES.forEach((s,si)=>{const el=s.el=E($('view'),'scene '+(s.bg||'navy'));s.drawBg=bg(el);s.bgEl=el.firstChild;const r=s.fg=E(el,'fg');
+let idx=0;SCENES.forEach((s,si)=>{const el=s.el=E($('view'),'scene '+(s.bg||'navy'));s.drawBg=bg(el,s.bg||'navy');s.bgEl=el.firstChild;const r=s.fg=E(el,'fg');
  if(s.kind){({intro,outro,ahook:window.ahook,aoutro:window.aoutro,vhook:window.vhook,vcta:window.vcta})[s.kind](s,r);return}
  s.n=++idx;const F=s.layout=='F',V=s.layout=='V';
  const W=V?1000:F?1500:1290,sc=W/1904,H=V?860:Math.round(990*sc)-(F?74:0);
@@ -58,8 +58,9 @@ let idx=0;SCENES.forEach((s,si)=>{const el=s.el=E($('view'),'scene '+(s.bg||'nav
   tips=s.tips.map(x=>{const e=E(p,'tip',tipH(x));S(e,{fontSize:fit(x,31),padding:'12px 22px',marginBottom:'18px',alignSelf:'flex-end',width:'100%'});return e})}
  if(AD){tips=[];window.adPanel(s,p,F)}
  const wv=s.wave&&E(r,'abs');if(wv)wv.innerHTML=[...Array(34)].map((_,i)=>`<div style="position:absolute;width:14px;border-radius:7px;left:${V?128+i*24:930+i*22}px;background:linear-gradient(#f2c94c,#f28a52)"></div>`).join('');
- const cf=s.confetti&&E(r,'abs');if(cf)cf.innerHTML=[...Array(110)].map((_,i)=>`<div style="position:absolute;width:${10+rnd(i)*14}px;height:${8+rnd(i+7)*10}px;background:${['#f2c94c','#1b3a78','#fff','#13ce7a','#4f35ee'][i%5]};border-radius:3px"></div>`).join('');
+ const cf=s.confetti&&E(r,'abs conf');if(cf)cf.innerHTML=[...Array(110)].map((_,i)=>`<div style="position:absolute;width:${10+rnd(i)*14}px;height:${8+rnd(i+7)*10}px;background:${['#f2c94c','#1b3a78','#fff','#13ce7a','#4f35ee'][i%5]};border-radius:3px"></div>`).join('');
  const caps=V&&captions(r,s.words,s.vo);if(V)E(r,'mark','<img src="assets/logo.png">');
+ const mails=AD&&s.mails&&window.adMails(s,r);
  s.draw=t=>{const v=t-s.pre; // time relative to the voice line
   let i=0;while(i<s.k.length-1&&v>=s.k[i+1].t)i++;const a=s.k[Math.max(0,i-1)],b=s.k[i],k=i?sm((v-b.t+.12)/CAMT):1;
   const scr=mix(a.scroll,b.scroll,k);let [x,y,z]=[0,1,2].map(q=>mix(cam(a,q,v),cam(b,q,v),k));
@@ -68,10 +69,10 @@ let idx=0;SCENES.forEach((s,si)=>{const el=s.el=E($('view'),'scene '+(s.bg||'nav
   for(const n in pages){const on=n==b.page?(a.page==b.page?1:k):(n==a.page&&k<1?1:0);S(pages[n],{opacity:on,zIndex:n==b.page?2:1,transform:`translateY(${-scr}px)`,display:on?'block':'none'})}
   typed.forEach(o=>{const q=cl((v-o.t)/o.d);S(o.e,{display:q>0?'flex':'none'});const n=Math.ceil(q*o.x.length);o.e.innerHTML=o.x.slice(0,n)+(q<1?'<i style="width:3px;height:26px;background:#f28a52;margin-left:3px"></i>':'')});
   for(const n in fulls){const o=n==b.full?(a.full==b.full?1:cl(k*1.6)):n==a.full?1-k:0;S(fulls[n],{opacity:o,display:o?'block':'none',transform:`scale(${mix(1.06,1,o)})`,transformOrigin:'50% 50%'})}
-  const has=(q,f)=>q[f]?1:0;let d1=mix(has(a,'pop'),has(b,'pop'),sm((v-b.t)/.7)),d2=mix(has(a,'popAbs'),has(b,'popAbs'),sm((v-b.t)/.7));s.k.forEach((q,j)=>{if(!q.el)return;const st0=q.t+(AD?.12:.22),en=(s.k[j+1]||{t:1e9}).t;const o=sm((v-st0+.1)/(AD?.36:.5))*(1-sm((v-en+.1)/(AD?.3:.42)));
+  const has=(q,f)=>q[f]?1:0;let d1=mix(has(a,'pop'),has(b,'pop'),sm((v-b.t)/(AD?.36:.7))),d2=mix(has(a,'popAbs'),has(b,'popAbs'),sm((v-b.t)/(AD?.36:.7)));s.k.forEach((q,j)=>{if(!q.el)return;const st0=q.t+(AD?.12:.22),en=(s.k[j+1]||{t:1e9}).t;const o=sm((v-st0+.1)/(AD?.36:.5))*(1-sm((v-en+.1)/(AD?.3:.42)));
    const B=q.popAbs||q.pop,g=(B[2]>900?.03:B[2]>350?.055:.13);
    S(q.el,{display:o>.001?'block':'none',opacity:o,left:B[0]+(q.popAbs?0:326)+'px',top:B[1]+(q.popAbs?0:101-scr)+'px',transform:`scale(${1+g*o})`,borderRadius:Math.min(22,B[3]/4)+'px'})});
-  S(dim,{opacity:d1*.34});S(dim2,{opacity:d2*.34});
+  S(dim,{opacity:d1*(AD?.25:.34)});S(dim2,{opacity:d2*(AD?.25:.34)});
   if(scan){const q=(v-s.scan[0])/(s.scan[1]-s.scan[0]);S(scan,{display:q>0&&q<1?'block':'none',top:330+((q*2)%1)*520-120+'px',opacity:Math.sin(cl(q)*Math.PI)**.4})}
   // cursor travels on a small arc
   const A=a.cur,Bc=b.cur,ck=i?sm((v-b.t+.12)/CURT):1,arc=Math.sin(ck*Math.PI)*-40;const cx=mix(A[0],Bc[0],ck)+326,isNav=q=>q.i==0;
@@ -87,6 +88,8 @@ let idx=0;SCENES.forEach((s,si)=>{const el=s.el=E($('view'),'scene '+(s.bg||'nav
   p.querySelector('.ico').style.transform=`scale(${mix(.8,1,sm((t+.05)/.9))})`;
   p.querySelectorAll('.plans span').forEach((e,j)=>{const q=sm((t-.3-j*.12)/.6);S(e,{opacity:q,transform:`translateY(${(1-q)*14}px)`})});
   tips.forEach((e,j)=>{const q=v-s.tips[j][0],o=sm(q/.55),last=j==s.tips.length-1||v<s.tips[j+1][0];S(e,{opacity:o*(last?1:mix(1,.62,sm((v-s.tips[j+1][0])/.5))),transform:`translate${F?'Y':'X'}(${(F?1:dir)*(1-sm(q/.6))*34}px) scale(1)`})});
+  if(mails)mails(v);
+  if(AD){const e=window.JOIN?0:sm((t-.62)/.9)*sm((s.dur-.62-t)/.9);win.style.transform=`perspective(2000px) translateY(${Math.sin(t*1.1)*5*e}px) rotateY(${((F?0:dir*4.4)+Math.sin(t*.7)*1.6)*e}deg) rotateX(${(1.2+Math.cos(t*.6)*1.1)*e}deg)`;win.style.boxShadow=`0 50px 120px rgba(4,12,40,${.55*e}),0 0 0 1px rgba(255,255,255,${.3*e})`}
   if(caps)caps(v);if(s.kw)s.kw(v);
   if(wv)[...wv.children].forEach((e,j)=>{const a=cl((v-1.2)/.6)*(1-cl((v-s.vo-.3)/.3)),h=(20+120*Math.abs(Math.sin(v*5.2+j*.55)*Math.sin(v*2.3+j*.23)))*a;S(e,{height:h+'px',top:(V?1120:780)-h/2+'px',opacity:a})});
   if(cf){const q=v-s.confetti;S(cf,{display:q>0?'block':'none'});if(q>0)[...cf.children].forEach((e,j)=>{const an=-Math.PI/2+(rnd(j+1)-.5)*2.4,sp=700+rnd(j+2)*1100;S(e,{left:(V?540:560)+Math.cos(an)*sp*q+'px',top:(V?1000:760)+Math.sin(an)*sp*q+1500*q*q+'px',transform:`rotate(${q*600*(rnd(j)-.5)}deg) scaleY(${Math.cos(q*9+j)})`})})}
@@ -148,6 +151,8 @@ window.render=t=>{$('ov').innerHTML='';let c=SCENES.findIndex(s=>t<s.end);if(c<0
  if(A)trans(TRANS[c],A,B,k);
  bars.forEach((e,i)=>e.style.width=cl((t-SCENES[i].start)/SCENES[i].dur)*100+'%');
  const o=SCENES[SCENES.length-1].end;document.body.style.opacity=VT?1:Math.min(cl(t/.35),cl((TOTAL-t)/.5))};
-window.CUES=()=>{const c=({total:TOTAL,vo:SCENES.map(s=>[s.vf,s.voAt]),vert:VT,cuts:SCENES.slice(1).map((s,i)=>[s.start,TRANS[i+1]]),clicks:SCENES.flatMap(s=>s.kind?[]:[s.voAt-.15,...s.steps.filter(q=>q.click).map(q=>s.voAt+q.click)]),pops:SCENES.flatMap(s=>s.kind?[]:s.tips.map(q=>s.voAt+q[0])),scan:SCENES.filter(s=>s.scan).map(s=>s.voAt+s.scan[0]),confetti:SCENES.filter(s=>s.confetti).map(s=>s.voAt+s.confetti)});const e=SCENES.find(s=>s.fx);if(e)for(const n in e.fx)c[n].push(...e.fx[n].map(t=>e.voAt+t));return c};
+window.CUES=()=>{const c=({total:TOTAL,vo:SCENES.map(s=>[s.vf,s.voAt]),vert:VT,cuts:SCENES.slice(1).map((s,i)=>[s.start,TRANS[i+1]]),clicks:SCENES.flatMap(s=>s.kind?[]:[s.voAt-.15,...s.steps.filter(q=>q.click).map(q=>s.voAt+q.click)]),pops:SCENES.flatMap(s=>s.kind?[]:s.tips.map(q=>s.voAt+q[0])),scan:SCENES.filter(s=>s.scan).map(s=>s.voAt+s.scan[0]),confetti:SCENES.filter(s=>s.confetti).map(s=>s.voAt+s.confetti)});if(AD)c.mails=SCENES.flatMap(s=>(s.mails||[]).map(m=>[s.voAt+m.t,s.voAt+m.sent,m.ok||0]));const e=SCENES.find(s=>s.fx);if(e)for(const n in e.fx)c[n].push(...e.fx[n].map(t=>e.voAt+t));return c};
 // ad version: no CSS blends, the cuts are 3D renders; `only` forces one scene (used to film both sides of a cut)
-window.renderAd=(t,only)=>{let c=only??SCENES.findIndex(s=>t<s.end);if(c<0)c=SCENES.length-1;SCENES.forEach((s,i)=>{S(s.el,{display:i==c?'block':'none'});if(i==c){s.drawBg(t);s.draw(t-s.start)}});document.body.style.opacity=only!=null?1:cl((TOTAL-t)/.45)};
+// layer 'win' | 'text' films one element alone on a transparent ground, so that Blender can move it in 3D
+window.renderAd=(t,only,layer)=>{let c=only??SCENES.findIndex(s=>t<s.end);if(c<0)c=SCENES.length-1;document.documentElement.dataset.layer=layer||'';SCENES.forEach((s,i)=>{S(s.el,{display:i==c?'block':'none'});if(i==c){s.drawBg(t);s.draw(t-s.start)}});document.body.style.opacity=only!=null?1:cl((TOTAL-t)/.45)};
+window.RECTS=()=>SCENES.map(s=>{SCENES.forEach(q=>q.el.style.display=q==s?'block':'none');s.draw(s.dur/2);if(s.kind)return{id:s.id,bg:'navy'};s.draw(0);const q=e=>{const b=s.el.querySelector(e).getBoundingClientRect();return[b.x,b.y,b.width,b.height]};return{id:s.id,bg:s.bg||'navy',icon:s.icon,layout:s.layout,win:q('.win'),ico:q('.ico')}});

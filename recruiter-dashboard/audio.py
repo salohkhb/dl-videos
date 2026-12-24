@@ -14,7 +14,8 @@ def add(b,x,t,g=1,pan=0):
         b[0,i:i+n]+=x[:n]*g*np.cos((pan+1)*np.pi/4)*1.41;b[1,i:i+n]+=x[:n]*g*np.sin((pan+1)*np.pi/4)*1.41
 tt=lambda d:np.arange(int(d*SR))/SR
 f=lambda m:440*2**((m-69)/12)
-mus=np.zeros((2,N));beat=60/(126 if AD else 106);bar=4*beat;prog=[(50,[62,66,69,73]),(45,[61,64,69,71]),(47,[62,66,71,74]),(43,[62,67,71,74])]
+mus=np.zeros((2,N));beat=60/(110 if AD else 106);bar=4*beat;prog=[(50,[62,66,69,73]),(45,[61,64,69,71]),(47,[62,66,71,74]),(43,[62,67,71,74])]
+if AD: prog=[(47,[62,66,69,73]),(43,[62,66,67,71]),(50,[62,66,69,76]),(45,[61,64,69,71])] # Bm9 Gmaj7 D9 A : warm, grown-up
 if VID: k=[0,2,-2,3,-1][sum(map(ord,VID))%5];prog=[(r+k,[c+k for c in ch]) for r,ch in prog] # each clip in its own key
 def pad(ns,d):
     t=tt(d+.5);x=0
@@ -28,8 +29,8 @@ def bass(m,d): t=tt(d);p=2*np.pi*f(m-12)*t;return np.tanh(1.5*(np.sin(p)+.3*np.s
 def kick(): t=tt(.32);return np.sin(2*np.pi*(46*t+38*(1-np.exp(-t*32))/10))*np.exp(-t*11)
 def clap(): t=tt(.2);return lp(rng.standard_normal(len(t)),[1100,5200],2,'band')*np.exp(-t*24)
 def hat(): t=tt(.06);return lp(rng.standard_normal(len(t)),7500,2,'high')*np.exp(-t*75)
-K,CL,H=kick(),clap(),hat();T0=C['vo'][0][1]+3.95 if AD else C['cuts'][0][0];nb=int(C['total']/bar)+1;off=T0-round(T0/bar)*bar
-arp=[0,2,1,3,2,1,3,2];endb=C['vo'][-1][1]+((C['total']-C['vo'][-1][1]-1.9) if VID else 6.6 if AD else 6.8)
+K,CL,H=kick(),clap(),hat();T0=C['vo'][0][1]+3.3 if AD else C['cuts'][0][0];nb=int(C['total']/bar)+1;off=T0-round(T0/bar)*bar
+arp=[0,2,1,3,2,1,3,2];endb=C['vo'][-1][1]+((C['total']-C['vo'][-1][1]-1.9) if VID else 5.9 if AD else 6.8)
 for b in range(-1,nb):
     t0=off+b*bar;root,ch=prog[b%4];full=t0>=T0-.1 and t0<endb
     add(mus,pad(ch,bar),t0,1.0)
@@ -39,10 +40,11 @@ for b in range(-1,nb):
         for i,g in((0,1),(1.5,.7),(2.5,.8)): add(mus,bass(root,beat*1.1),t0+i*beat,.13*g)
         for i in range(4): add(mus,K,t0+i*beat,.30)
         for i in(1,3): add(mus,CL,t0+i*beat,.10)
-        if AD: # off-beat bass pulse, open hats and a bright chord stab give the commercial drive
-            for i in range(8): add(mus,bass(root+(12 if i%2 else 0),beat*.45),t0+i*beat/2,.075)
-            for i in range(4): add(mus,lp(rng.standard_normal(int(.16*SR)),6500,2,'high')*np.exp(-tt(.16)*22),t0+(i+.5)*beat,.045,-.2)
-            for i in(0,1.5,3): add(mus,sum(pluck(m+12,.35) for m in ch),t0+i*beat,.035)
+        if AD: # felt piano chords, round sub pulse, soft shaker: broadcast-style bed
+            for i in(0,1.5,2.5): add(mus,sum(pluck(m,1.6)*np.exp(-tt(1.6)*.8) for m in ch),t0+i*beat,.05,-.12)
+            for i in range(8): add(mus,bass(root,beat*.42),t0+i*beat/2,.05)
+            for i in range(4): add(mus,lp(rng.standard_normal(int(.12*SR)),7000,2,'high')*np.exp(-tt(.12)*30),t0+(i+.5)*beat,.022,-.25)
+            if b%4==3: add(mus,pluck(ch[3]+12,2)*np.exp(-tt(2)),t0+3*beat,.07,.3)
         for i in range(8): add(mus,H,t0+(i+.5)*beat/2 if 0 else t0+i*beat/2,.035 if i%2 else .018,.25)
 add(mus,sum(pluck(m,2.5)*np.exp(-tt(2.5)*.2) for m in(62,66,69,74)),endb+.05,.12)
 ir=rng.standard_normal((2,int(1.6*SR)))*np.exp(-np.arange(int(1.6*SR))/SR*3.4);wet=np.stack([fftconvolve(mus[c],ir[c])[:N] for c in(0,1)]);mus+=wet*.011
@@ -53,14 +55,18 @@ def whoosh(d=.95,lo=300,hi=5200):
         fc=lo*(hi/lo)**np.sin(np.pi*min(1,i/B));w=np.zeros(len(t));c=i*L;idx=np.arange(max(0,c-L),min(len(t),c+L));w[idx]=1-abs(idx-c)/L;o+=lp(n,[fc*.6,min(fc*1.6,20000)],2,'band')*w
     return o*np.sin(np.pi*t/d)**2
 def boom(): t=tt(.7);return np.sin(2*np.pi*(42*t+5*(1-np.exp(-t*14))))*np.exp(-t*6)
+def click(): t=tt(.05);return lp(rng.standard_normal(len(t)),[1800,6000],2,'band')*np.exp(-t*160)+.4*np.sin(2*np.pi*1500*t)*np.exp(-t*170)
 if AD:
+    def glassy(d=1.5): t=tt(d);return sum(np.sin(2*np.pi*fq*t+q)*np.exp(-t*(3+q*1.3)) for q,fq in enumerate((1318,2217,2960,4186,5274)))/5
+    def swell(d,lo,hi): t=tt(d);return whoosh(d,lo,hi)*(t/d)**1.4
     for i,(t,k) in enumerate(C['cuts']):
-        sd=(-.5,.5)[i%2];add(fx,whoosh(1.05,260+40*(i%4),3800+400*(i%3)),t-.55,.5,sd);add(fx,whoosh(.55,900,7000),t-.1,.16,-sd);add(fx,boom(),t+.3,.2);[add(fx,pluck(m+12,1),t+.3+j*.06,.045,(-.4,.4)[j%2]) for j,m in enumerate((74,81,86))]
-    r=tt(1.7);add(fx,lp(rng.standard_normal(len(r)),2500,2,'high')*(r/1.7)**3,T0-1.72,.12);add(fx,boom(),T0,.42);add(fx,boom(),.03,.3)
-    for j in range(9): add(fx,whoosh(.4,700,5000),.1+j*.24,.1,(-.8,.8)[j%2])
+        sd=(-.55,.55)[i%2];add(fx,swell(.75,160+30*(i%4),2600+500*(i%3)),t-.72,.5,sd);add(fx,whoosh(.95,2400+300*(i%3),240),t-.12,.42,-sd);add(fx,boom(),t-.02,.34)
+        add(fx,glassy()[::-1][-int(.5*SR):],t-.5,.05,sd);add(fx,glassy(),t+.05,.055,-sd);add(fx,click(),t+.56,.16,sd);add(fx,pluck((74,78,81,85)[i%4]+12,1.2),t+.57,.06,sd) # the badge lands
+    r=tt(1.5);add(fx,lp(rng.standard_normal(len(r)),2500,2,'high')*(r/1.5)**3,T0-1.52,.10);add(fx,boom(),T0,.55);add(fx,glassy(),T0,.10);add(fx,boom(),.03,.35)
+    for j in range(8): add(fx,whoosh(.45,600,4200),.1+j*.25,.09,(-.8,.8)[j%2])
+    for m in C.get('mails',[]): add(fx,whoosh(.5,500,3800),m[0],.22,.3);add(fx,whoosh(.45,900,6500),m[1],.24,.5);add(fx,pluck(86 if m[2] else 74,1),m[1]+.05,.10,.2);m[2] and add(fx,pluck(90,1),m[1]+.14,.10,.3)
 else:
   for i,(t,k) in enumerate(C['cuts']): add(fx,whoosh(1.7,180+30*(i%4),1700+200*(i%3)),t-.85,.42,(-.25,.25)[i%2]);[add(fx,pluck(m+12,1.4),t-.1+j*.11,.035,(-.4,.4)[j%2]) for j,m in enumerate((74,78,81))]
-def click(): t=tt(.05);return lp(rng.standard_normal(len(t)),[1800,6000],2,'band')*np.exp(-t*160)+.4*np.sin(2*np.pi*1500*t)*np.exp(-t*170)
 def blip(m): t=tt(.16);return np.sin(2*np.pi*f(m)*t)*np.exp(-t*30)*np.minimum(1,t/.003)
 for t in C['clicks']: add(fx,click(),t,.35)
 for i,t in enumerate(C['pops']): add(fx,blip(86+[0,4,7,12][i%4]),t+.05,.07,.2)

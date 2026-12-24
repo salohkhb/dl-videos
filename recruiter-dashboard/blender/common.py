@@ -85,6 +85,13 @@ def logo3d(width=8,depth=.16):
     m=bpy.data.materials.new('face');m.use_nodes=True;n=m.node_tree.nodes;l=m.node_tree.links;t=n.new('ShaderNodeTexImage');t.image=im;l.new(t.outputs[0],n['Principled BSDF'].inputs['Base Color']);l.new(t.outputs[1],n['Principled BSDF'].inputs['Alpha']);n['Principled BSDF'].inputs['Roughness'].default_value=.45
     o=screen('face',m,width,width*h/w,y=-depth/2-.022);o.parent=root;o.visible_shadow=False
     return root
+def glass(tint=(1,1,1),film=420):
+    m=bpy.data.materials.new('glass');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*tint,1);b.inputs['Transmission Weight'].default_value=1;b.inputs['Roughness'].default_value=.02;b.inputs['IOR'].default_value=1.32;b.inputs['Thin Film Thickness'].default_value=film;b.inputs['Thin Film IOR'].default_value=1.4;return m
+def satin(cam,theme,d=60,dark=1.):
+    """the looping satin of blender/silk.py as a camera-fixed backdrop"""
+    m=imgmat('satin',f'{ROOT}/build/ad/silk/{theme}30/0001.jpg',frames=240);n=m.node_tree.nodes;t=next(x for x in n if x.type=='TEX_IMAGE');t.image_user.use_cyclic=True;t.extension='MIRROR';e=next(x for x in n if x.type=='EMISSION');e.inputs[1].default_value=dark
+    w=d*36/cam.data.lens;o=mesh('satin',[(-1.5*w,-1.5*w*.5625,-d),(1.5*w,-1.5*w*.5625,-d),(1.5*w,1.5*w*.5625,-d),(-1.5*w,1.5*w*.5625,-d)],[(0,1,2,3)],[(-1,-1),(2,-1),(2,2),(-1,2)],[m]);o.parent=cam;o.visible_glossy=o.visible_diffuse=False
+    n.active=None;return o
 def key(o,f,loc=None,rot=None,scale=None,q=None):
     if loc is not None:o.location=loc;o.keyframe_insert('location',frame=f)
     if q is not None:o.rotation_mode='QUATERNION';o.rotation_quaternion=q;o.keyframe_insert('rotation_quaternion',frame=f)
