@@ -21,4 +21,4 @@ for i,f0 in enumerate(C['first']):
         cv2.imwrite(t,o,[1,96])
 miss=[f for f in range(C['frames']) if not os.path.exists(f'build/ad/f/{f:05d}.jpg')];assert not miss,miss[:9]
 P
-ffmpeg -v error -y -framerate 30 -i $D/f/%05d.jpg -i $D/mix.wav -vf format=yuv420p -c:v libx264 -preset medium -crf ${CRF:-20} -c:a aac -b:a 256k -shortest -movflags +faststart ../output/recruiter-dashboard.mp4; echo DONE
+ffmpeg -v error -y -framerate 30 -i $D/f/%05d.jpg -i $D/mix.wav -vf format=yuv420p -c:v libx264 -preset slow -crf ${CRF:-23} -c:a aac -b:a 256k -shortest -movflags +faststart ../output/recruiter-dashboard.mp4; echo DONE
